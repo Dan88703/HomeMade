@@ -20,7 +20,7 @@ class CarRentalImplTest {
     }
 
     @Test
-    void removeCustomer() {
+    void removeCustomer() throws CarRentalImpl.CustomerNotFoundException {
         String customerId = carRental.addCustomer("Jane", "Smith", "DL67890");
         carRental.removeCustomer(customerId);
         // Assuming getCustomer returns null if customer not found
@@ -34,14 +34,14 @@ class CarRentalImplTest {
     }
 
     @Test
-    void removeCar() {
+    void removeCar() throws CarRentalImpl.CarNotFoundException {
         String carId = carRental.addCar("Honda", "Civic", "XYZ789");
         carRental.removeCar(carId);
         assertThrows(IllegalArgumentException.class, () -> carRental.removeCar(carId));
     }
 
     @Test
-    void rentCar() {
+    void rentCar() throws CarRentalImpl.CarNotFoundException, CarRentalImpl.CustomerNotFoundException, CarRentalImpl.CarRentalException {
         String customerId = carRental.addCustomer("Alice", "Brown", "DL55555");
         String carId = carRental.addCar("Ford", "Focus", "FO1234");
 
@@ -51,7 +51,7 @@ class CarRentalImplTest {
     }
 
     @Test
-    void returnCar() {
+    void returnCar() throws CarRentalImpl.CarNotFoundException, CarRentalImpl.CustomerNotFoundException, CarRentalImpl.CarRentalException {
         String customerId = carRental.addCustomer("Bob", "White", "DL99999");
         String carId = carRental.addCar("BMW", "X3", "BMWX3");
 
